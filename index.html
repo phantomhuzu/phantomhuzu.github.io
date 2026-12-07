@@ -1500,6 +1500,46 @@
         </div>
       </section>
 
+      <!-- ================= FEATURED SERVERS ================= -->
+      <section class="sec" id="featured" hidden>
+        <div class="wrap">
+          <div class="sec-head center">
+            <p class="kicker">Featured Servers</p>
+            <h2>Protected by PHANTOM.</h2>
+            <p>Premium servers running PHANTOM — join a community that takes its security seriously.</p>
+          </div>
+          <div class="feat-grid" id="featured-grid"></div>
+        </div>
+      </section>
+
+      <script>
+      (function () {
+        var section = document.getElementById('featured');
+        var grid = document.getElementById('featured-grid');
+        if (!section || !grid) return;
+        fetch('https://phantomhuzu.dpdns.org/api/premium/featured')
+          .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+          .then(function (data) {
+            var list = (data && data.featured) || [];
+            if (!list.length) return;
+            list.forEach(function (g) {
+              var card = document.createElement('article');
+              card.className = 'feat';
+              var iconHtml = g.icon_url
+                ? '<img src="' + g.icon_url + '" alt="" style="width:50px;height:50px;border-radius:13px;object-fit:cover">'
+                : '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.9 4.2-5.8 7.5-5.8s6.1 1.9 7.5 5.8"/></svg>';
+              card.innerHTML = '<div class="feat-icon shine-ring">' + iconHtml + '</div><h3></h3><p></p><span class="tag">Premium Server</span> <a class="btn btn-primary" style="margin-top:.9rem" target="_blank" rel="noopener">Join Server</a>';
+              card.querySelector('h3').textContent = g.name || 'Unnamed server';
+              card.querySelector('p').textContent = (g.member_count != null ? g.member_count + ' members' : 'A PHANTOM Premium server');
+              card.querySelector('a').href = g.invite_url;
+              grid.appendChild(card);
+            });
+            section.hidden = false;
+          })
+          .catch(function () { /* hide the section when the API is unreachable */ });
+      })();
+      </script>
+
       <!-- ================= FAQ ================= -->
       <section class="sec" id="faq">
         <div class="wrap">
